@@ -1,0 +1,283 @@
+:root {
+  --bg: #0c0e11;
+  --panel: #14181d;
+  --line: #2a313a;
+  --text: #e7ebef;
+  --muted: #8d97a3;
+  --accent: #3ecfbe;
+  --accent-ink: #062824;
+  --ok: #8fd19e;
+  --warn: #e0b15a;
+  --bad: #e07a7a;
+  --shadow: 0 0 0 1px var(--line);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans), "IBM Plex Sans", sans-serif;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.shell {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.tabs,
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: #1b2128;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.primary,
+.tabs button.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  gap: 16px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.scenario {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  width: 100%;
+}
+
+.scenario span,
+.hint,
+.empty,
+.spendline,
+.byo {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.scenario.selected {
+  border-color: var(--accent);
+}
+
+.toggle,
+.slider {
+  display: grid;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.toggle {
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+}
+
+select,
+input[type="password"] {
+  width: 100%;
+  margin-top: 8px;
+  background: #0f1317;
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.runhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.timeline,
+.audit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.timeline li,
+.audit li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.timeline span,
+.audit time,
+.audit strong {
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.timeline p,
+.audit code {
+  margin: 6px 0 0;
+  font-family: var(--font-mono), "IBM Plex Mono", monospace;
+  font-size: 12px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.timeline li.ok {
+  border-color: #2f5a40;
+}
+
+.timeline li.warn {
+  border-color: #6a5428;
+}
+
+.timeline li.bad {
+  border-color: #6a3333;
+}
+
+.approval {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #6a5428;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.demo-banner {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #2f5a40;
+  border-radius: 8px;
+  color: var(--ok);
+  font-size: 13px;
+}
+
+.meter {
+  height: 8px;
+  background: #0f1317;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.meter div {
+  height: 100%;
+  background: var(--accent);
+}
+
+.audit {
+  max-height: 640px;
+  overflow: auto;
+}
+
+.eval table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.eval th,
+.eval td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+@media (max-width: 1100px) {
+  .grid,
+  .topbar,
+  .approval {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+}

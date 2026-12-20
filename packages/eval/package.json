@@ -1,0 +1,29 @@
+{
+  "name": "@agentgate/eval",
+  "version": "1.0.0",
+  "description": "Sandbox evaluation harness and CLI for AgentGate governance scenarios.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "agentgate": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "eval": "node ./dist/cli.js eval"
+  },
+  "dependencies": {
+    "@agentgate/core": "1.0.0"
+  }
+}
