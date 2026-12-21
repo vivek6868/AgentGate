@@ -1,0 +1,16 @@
+node_modules
+dist
+.next
+out
+coverage
+*.tsbuildinfo
+.DS_Store
+.env
+.env.*
+!.env.example
+eval-report.json
+eval-report.md
+apps/playground/.next
+apps/playground/out
+.vercel
+npm-debug.log*

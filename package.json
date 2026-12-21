@@ -1,0 +1,27 @@
+{
+  "name": "agentgate",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drop-in governance, spend caps, approval gates, and sandbox evaluation for AI agents and MCP tools.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build:packages": "npm run build -w @agentgate/core && npm run build -w @agentgate/eval",
+    "build": "npm run build:packages && npm run build -w @agentgate/playground",
+    "typecheck": "npm run typecheck -w @agentgate/core && npm run build -w @agentgate/core && npm run typecheck -w @agentgate/eval && npm run build -w @agentgate/eval && npm run typecheck -w @agentgate/playground",
+    "test": "vitest run",
+    "eval": "npm run build:packages && node packages/eval/dist/cli.js eval --json eval-report.json --markdown eval-report.md",
+    "dev": "npm run build:packages && npm run dev -w @agentgate/playground"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}
